@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RP Jeweller — Premium Gold Chains</title>
+  <meta name="description" content="RP Jeweller — Premium Gold Chains Since 1982. 100% Hallmarks passed jewellery. Enquire for wholesale and retail." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='55' font-size='50' text-anchor='middle' fill='%23b88900' font-family='Arial'>RP</text></svg>">
+
+  <style>
+    /* ====== Reset & Base ====== */
+    :root{
+      --accent:#b88900;      /* gold-ish */
+      --muted:#6b6b6b;
+      --bg:#fbfbfb;
+      --card:#ffffff;
+      --max-width:1100px;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      margin:0;
+      background:var(--bg);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:var(--accent); text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{max-width:var(--max-width); margin:0 auto; padding:24px;}
+
+    /* ====== Header / Hero ====== */
+    header{
+      background:linear-gradient(180deg, rgba(255,251,240,1) 0%, rgba(255,255,255,0.7) 100%);
+      border-bottom:1px solid rgba(0,0,0,0.04);
+      position:sticky; top:0; z-index:30; backdrop-filter: blur(6px);
+    }
+    .topbar{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 24px;}
+    .brand{display:flex; align-items:center; gap:14px;}
+    .logo{
+      width:64px; height:64px; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(180deg,#fff6e6,#fff); border-radius:10px; box-shadow:0 4px 14px rgba(11,9,9,0.06);
+      border:1px solid rgba(184,137,0,0.12);
+    }
+    .brand h1{font-size:18px; margin:0}
+    .brand p{font-size:12px; margin:0; color:var(--muted)}
+
+    nav{display:flex; gap:12px; align-items:center; flex-wrap:wrap;}
+    nav a{padding:8px 10px; border-radius:8px; font-size:14px}
+    nav a:hover{background:rgba(184,137,0,0.06)}
+
+    .hero{
+      display:grid; grid-template-columns: 1fr 380px; gap:28px; align-items:center; padding:36px 24px;
+    }
+    .hero-left h2{margin:0; font-size:28px; color:#111}
+    .headline{
+      font-size:36px; margin:12px 0 6px; letter-spacing:0.2px;
+    }
+    .subheadline{color:var(--muted); font-weight:600; font-size:13px; display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(184,137,0,0.06); border:1px solid rgba(184,137,0,0.08)}
+    .hero-cta{margin-top:18px; display:flex; gap:12px; align-items:center;}
+    .btn{
+      display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:0; cursor:pointer;
+      font-weight:600; box-shadow:0 6px 18px rgba(11,9,9,0.06);
+    }
+    .btn-primary{background:var(--accent); color:white}
+    .btn-ghost{background:transparent; color:var(--accent); border:1px solid rgba(184,137,0,0.12)}
+
+    .hero-card{background:var(--card); border-radius:14px; padding:16px; box-shadow:0 8px 30px rgba(11,9,9,0.04); border:1px solid rgba(0,0,0,0.04);}
+    .hero-card h4{margin:0 0 8px}
+    .small{font-size:13px; color:var(--muted)}
+
+    /* ====== Sections ====== */
+    section{padding:28px 0}
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .card{background:var(--card); border-radius:12px; padding:14px; box-shadow:0 8px 18px rgba(11,9,9,0.03); border:1px solid rgba(0,0,0,0.03)}
+    .product-img{height:180px; object-fit:cover; border-radius:10px; overflow:hidden; background:#f4f4f4; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px}
+
+    .section-title{display:flex; align-items:end; justify-content:space-between; gap:12px}
+    .muted{color:var(--muted)}
+
+    /* Testimonials */
+    .testi{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+    .quote{font-style:italic; color:var(--muted)}
+
+    /* FAQ */
+    .faq-item{margin-bottom:10px}
+    .faq-q{cursor:pointer; padding:10px; background:rgba(0,0,0,0.02); border-radius:8px; display:flex; justify-content:space-between; align-items:center}
+    .faq-a{padding:10px 12px; color:var(--muted); display:none}
+
+    /* Contact form */
+    form .row{display:flex; gap:10px}
+    form label{font-size:13px; color:var(--muted); display:block; margin-bottom:6px}
+    input[type="text"], input[type="email"], textarea, select{
+      width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(0,0,0,0.07); background:transparent;
+      font-size:14px;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .small-note{font-size:12px; color:var(--muted)}
+
+    footer{padding:20px 0; color:var(--muted); font-size:13px; text-align:center}
+
+    /* ====== Responsive ====== */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding:18px;}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .testi{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      .grid-3{grid-template-columns:1fr}
+      nav{display:none}
+      .topbar{padding:10px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- SVG RP logo (simple, replaceable) -->
+          <svg width="44" height="44" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RP Jeweller logo">
+            <rect rx="14" width="100" height="100" fill="#fffaf0"/>
+            <text x="50" y="58" font-family="Georgia, serif" font-weight="700" font-size="46" text-anchor="middle" fill="#b88900">RP</text>
+          </svg>
+        </div>
+        <div>
+          <h1>RP Jeweller</h1>
+          <p>Chandni Chowk, Delhi — Manufacturer & Wholesale</p>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <a href="#products">Products</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="btn btn-ghost">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="container">
+    <section class="hero" aria-labelledby="main-headline">
+      <div class="hero-left">
+        <div class="subheadline">100% Hallmarks passed jewellery</div>
+        <h2 id="main-headline" class="headline">Premium Gold Chains Since 1982</h2>
+        <p class="small">Handcrafted & precision-manufactured gold chains for retailers and customers. Wholesale rates available.</p>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire Now</button>
+          <a class="btn btn-ghost" href="#products">See Products</a>
+        </div>
+
+        <div style="margin-top:18px;">
+          <strong>Chain types:</strong>
+          <span class="small muted">Hollow Spring, French Rope, Hollow Rope, Lotus Chain, Nawabi Chain & more</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Quick info">
+        <h4>Quick Enquiry</h4>
+        <p class="small">Send us a quick message or call — we respond within 24 hours for retailers.</p>
+        <div style="margin-top:10px;">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M3 6h18" stroke="#b88900" stroke-width="2" stroke-linecap="round"/></svg>
+            <div><strong>Phone:</strong> <span class="muted">+91 98765 43210</span></div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M3 6h18" stroke="#b88900" stroke-width="2" stroke-linecap="round"/></svg>
+            <div><strong>Email:</strong> <span class="muted">info@rpjeweller.example</span></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-title">
+        <h3 id="about-title">About RP Jeweller</h3>
+        <div class="small muted">Family-owned manufacturer from Delhi with decades of experience</div>
+      </div>
+      <div style="margin-top:12px" class="card">
+        <p>RP Jeweller has been crafting premium gold chains since 1982. We specialize in robust manufacturing suitable for retail shelves and bespoke orders. All products come with <strong>hallmark certification</strong> and quality assurance. We serve retailers and end-customers — small and bulk orders welcome.</p>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" aria-labelledby="products-title">
+      <div class="section-title">
+        <h3 id="products-title">Product Categories</h3>
+        <div class="small muted">Click a product to view description — replace images later with actual photos</div>
+      </div>
+
+      <div style="margin-top:14px" class="grid-3" role="list">
+        <!-- Product 1 -->
+        <article class="card" role="listitem">
+          <div class="product-img">
+            <!-- Placeholder: replace URL with actual product image -->
+            <img src="https://via.placeholder.com/420x280?text=Hollow+Spring" alt="Hollow Spring chain example" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+          </div>
+          <h4>Hollow Spring Chain</h4>
+          <p class="small muted">Lightweight, shiny finish — suitable for long necklaces and pendants. Available in multiple thicknesses.</p>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="card" role="listitem">
+          <div class="product-img">
+            <img src="https://via.placeholder.com/420x280?text=French+Rope" alt="French rope chain example" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+          </div>
+          <h4>French Rope</h4>
+          <p class="small muted">Classic rope design with twisted pattern — durable and elegant for retail demand.</p>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="card" role="listitem">
+          <div class="product-img">
+            <img src="https://via.placeholder.com/420x280?text=Hollow+Rope" alt="Hollow rope chain example" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+          </div>
+          <h4>Hollow Rope</h4>
+          <p class="small muted">Hollow variant offering lighter weight and cost efficiency while maintaining look.</p>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="card" role="listitem">
+          <div class="product-img">
+            <img src="https://via.placeholder.com/420x280?text=Lotus+Chain" alt="Lotus chain example" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+          </div>
+          <h4>Lotus Chain</h4>
+          <p class="small muted">Decorative floral-style chain for ornate designs and special collections.</p>
+        </article>
+
+        <!-- Product 5 -->
+        <article class="card" role="listitem">
+          <div class="product-img">
+            <img src="https://via.placeholder.com/420x280?text=Nawabi+Chain" alt="Nawabi chain example" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+          </div>
+          <h4>Nawabi Chain</h4>
+          <p class="small muted">Heavy, royal-looking chain for premium customers and statement pieces.</p>
+        </article>
+
+        <!-- Product 6: Placeholder for "More" -->
+        <article class="card" role="listitem">
+          <div class="product-img">
+            <img src="https://via.placeholder.com/420x280?text=More+Designs" alt="More chain designs" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+          </div>
+          <h4>More Designs</h4>
+          <p class="small muted">We craft custom designs and can produce new patterns on request.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" aria-labelledby="gallery-title">
+      <div class="section-title">
+        <h3 id="gallery-title">Gallery (Placeholder images)</h3>
+        <div class="small muted">Replace with real product photos by editing the <code>img</code> src attributes</div>
+      </div>
+      <div style="margin-top:12px" class="grid-3">
+        <div class="card"><img src="https://via.placeholder.com/600x420?text=Chain+1" alt="Chain 1"></div>
+        <div class="card"><img src="https://via.placeholder.com/600x420?text=Chain+2" alt="Chain 2"></div>
+        <div class="card"><img src="https://via.placeholder.com/600x420?text=Chain+3" alt="Chain 3"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" aria-labelledby="testi-title">
+      <div class="section-title">
+        <h3 id="testi-title">Testimonials</h3>
+        <div class="small muted">What retailers/customers say</div>
+      </div>
+      <div style="margin-top:12px" class="testi">
+        <div class="card">
+          <p class="quote">“Excellent quality and fast delivery. The hallmark certification gives us peace of mind.”</p>
+          <p><strong>- R. Kapoor, Retailer</strong></p>
+        </div>
+        <div class="card">
+          <p class="quote">“Reliable manufacturer, consistent finishing on every batch.”</p>
+          <p><strong>- S. Mehra, Wholesale Buyer</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="section-title">
+        <h3 id="faq-title">FAQ</h3>
+        <div class="small muted">Answers to common questions</div>
+      </div>
+      <div style="margin-top:12px">
+        <div class="faq-item card">
+          <div class="faq-q">Do you accept small retail orders?<span class="muted"> +</span></div>
+          <div class="faq-a">Yes — we take both small retail and bulk wholesale orders. Contact us with your desired weight and design.</div>
+        </div>
+
+        <div class="faq-item card">
+          <div class="faq-q">Are all products hallmarked?<span class="muted"> +</span></div>
+          <div class="faq-a">Yes, every product is sent with required hallmark certification as per standards.</div>
+        </div>
+
+        <div class="faq-item card">
+          <div class="faq-q">Do you ship across India?<span class="muted"> +</span></div>
+          <div class="faq-a">We can arrange shipping nationwide. For international orders, please contact us to discuss logistics.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / ENQUIRY -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="section-title">
+        <h3 id="contact-title">Contact & Enquiry</h3>
+        <div class="small muted">Fill this form and we'll get back to you. Form opens your email client with enquiry prefilled.</div>
+      </div>
+
+      <div style="margin-top:12px" class="card">
+        <form id="enquiryForm" onsubmit="return handleSubmit(event)" novalidate>
+          <!-- Hidden honeypot for spam -->
+          <input type="text" id="hp_field" name="hp_field" style="display:none" autocomplete="off">
+
+          <div style="display:grid; gap:12px;">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required>
+            </div>
+
+            <div>
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="text" placeholder="+91 98xxxx" required pattern="[0-9 +\-]{6,20}">
+            </div>
+
+            <div>
+              <label for="email">Email (optional)</label>
+              <input id="email" name="email" type="email" placeholder="name@example.com">
+            </div>
+
+            <div>
+              <label for="product">Product / Chain interested in</label>
+              <select id="product" name="product" required>
+                <option value="">Select or choose Other</option>
+                <option>Hollow Spring</option>
+                <option>French Rope</option>
+                <option>Hollow Rope</option>
+                <option>Lotus Chain</option>
+                <option>Nawabi Chain</option>
+                <option>Custom Design (Contact)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message">Message / Details</label>
+              <textarea id="message" name="message" placeholder="Weight / quantity / timeline / any notes"></textarea>
+            </div>
+
+            <div style="display:flex; gap:10px; align-items:center;">
+              <button type="submit" class="btn btn-primary">Send Enquiry</button>
+              <button type="button" class="btn btn-ghost" onclick="copyEnquiry()">Copy enquiry</button>
+              <div id="formMessage" class="small-note" aria-live="polite" style="margin-left:8px;"></div>
+            </div>
+
+            <p class="small-note">Tip: This form uses your email client to send. If you prefer direct WhatsApp, call +91 98765 43210.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <strong>RP Jeweller</strong> — Premium Gold Chains Since 1982. Designed for static hosting. Replace contact details in the code.</div>
+    </div>
+  </footer>
+
+  <script>
+    /* ====== Small JS for form handling, FAQ toggle, and validation ====== */
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-q').forEach(q=>{
+      q.addEventListener('click', ()=>{
+        const a = q.nextElementSibling;
+        if(!a) return;
+        const open = a.style.display === 'block';
+        document.querySelectorAll('.faq-a').forEach(x=>x.style.display='none');
+        document.querySelectorAll('.faq-q span').forEach(s=>s.textContent=' +');
+        if(!open){
+          a.style.display='block';
+          q.querySelector('span').textContent = ' −';
+        }
+      });
+    });
+
+    // Basic phone validation
+    function validPhone(v){
+      if(!v) return false;
+      // allow plus, spaces, hyphens and digits, length between 6 and 20
+      return /^[0-9 +\\-]{6,20}$/.test(v.trim());
+    }
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const hp = document.getElementById('hp_field').value;
+      if(hp && hp.trim()!=='') {
+        // honeypot filled -> likely bot
+        document.getElementById('formMessage').textContent = 'Spam detected.';
+        return false;
+      }
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const product = document.getElementById('product').value;
+      const message = document.getElementById('message').value.trim();
+
+      if(!name){ document.getElementById('formMessage').textContent = 'Please enter your name.'; return false; }
+      if(!validPhone(phone)){ document.getElementById('formMessage').textContent = 'Enter a valid phone number.'; return false; }
+      if(!product){ document.getElementById('formMessage').textContent = 'Select a product.'; return false; }
+
+      // Build email body
+      const emailTo = 'info@rpjeweller.example'; // <-- replace with actual email
+      const subject = encodeURIComponent('Enquiry from website — ' + (product || 'Product enquiry'));
+      let body = 'Name: ' + name + '\\n';
+      body += 'Phone: ' + phone + '\\n';
+      if(email) body += 'Email: ' + email + '\\n';
+      body += 'Product: ' + product + '\\n';
+      body += 'Message: ' + (message || '---') + '\\n';
+      body += '\\n--\\nRP Jeweller Website Enquiry';
+
+      // Try to open mail client
+      const mailto = `mailto:${emailTo}?subject=${subject}&body=${encodeURIComponent(body)}`;
+      // attempt to open mail client
+      window.location.href = mailto;
+
+      // Also show message
+      document.getElementById('formMessage').textContent = 'Email client opened (or copied). Please send the email to complete enquiry.';
+      return false;
+    }
+
+    // Copy enquiry to clipboard
+    function copyEnquiry(){
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const product = document.getElementById('product').value;
+      const message = document.getElementById('message').value.trim();
+
+      let body = 'Enquiry for RP Jeweller:\\n';
+      body += 'Name: ' + (name || '---') + '\\n';
+      body += 'Phone: ' + (phone || '---') + '\\n';
+      if(email) body += 'Email: ' + email + '\\n';
+      body += 'Product: ' + (product || '---') + '\\n';
+      body += 'Details: ' + (message || '---') + '\\n';
+
+      navigator.clipboard?.writeText(body).then(()=>{
+        document.getElementById('formMessage').textContent = 'Enquiry copied to clipboard — paste into WhatsApp or email.';
+      }).catch(()=>{
+        document.getElementById('formMessage').textContent = 'Could not copy automatically — please select and copy the form content.';
+      });
+    }
+
+    // Smooth links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
